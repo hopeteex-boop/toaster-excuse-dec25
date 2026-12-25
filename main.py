@@ -18,6 +18,8 @@ LINE = (
 def main() -> None:
     assert 1 <= len(LINE) <= 160, f"line is {len(LINE)} chars, cap is 160"
     assert "\n" not in LINE, "exactly one line"
+    assert not LINE.startswith(('"', "'")), "no quotation marks around the line"
+    assert LINE.strip() == LINE, "no padding around the line"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
